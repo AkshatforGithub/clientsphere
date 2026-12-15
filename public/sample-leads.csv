@@ -1,0 +1,11 @@
+First Name,Last Name,Email,Phone,Company,Job Title,Source,Opt In
+ana,silva,ana.silva@brightpath.example,(555) 030-0301,Brightpath Logistics,Head of Operations,event,yes
+Marco,Rossi,marco.rossi@ferrovia.example,+44 20 7946 0958,Ferrovia Ltd,CTO,referral,yes
+  Julia , Novak ,JULIA.NOVAK@Kitewing.example,,Kitewing,Product Manager,web,no
+Tom,Becker,tom.becker@northwind.example,,Northwind Traders,Head of IT,import,yes
+Rohan,Mehta,rohan.mehta@altusbank.example,,Altus Bank,VP Technology,web,yes
+ana,silva,ana.silva@brightpath.example,,Brightpath Logistics,Head of Operations,event,yes
+Sam,,not-an-email,,,,web,no
+,Nobody,nobody@example.example,,,,,no
+Grace,Owusu,g.owusu@personal.example,,Lumen Labs,CTO,web,yes
+Wei,Zhang,wei.zhang@gmail.com,555-030-0310,,Consultant,web,no
