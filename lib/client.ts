@@ -115,7 +115,11 @@ export function relTime(v: string | null | undefined) {
   const days = Math.round(ms / 86_400_000);
   if (Math.abs(ms) < 3_600_000 * 20) {
     const h = Math.round(ms / 3_600_000);
-    if (h === 0) return "now";
+    if (h === 0) {
+      const m = Math.round(ms / 60_000);
+      if (m === 0) return "just now";
+      return m > 0 ? `in ${m} min` : `${-m} min ago`;
+    }
     return h > 0 ? `in ${h} h` : `${-h} h ago`;
   }
   if (days === 1) return "tomorrow";

@@ -141,7 +141,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen md:grid md:grid-cols-[224px_1fr]">
+    <div className="min-h-screen md:grid md:grid-cols-[224px_1fr] md:bg-[linear-gradient(to_right,var(--color-navy)_224px,transparent_224px)]">
       <aside className="hidden md:block bg-navy px-3 py-6 sticky top-0 h-screen overflow-y-auto">
         <Link href="/home" className="block px-3 mb-7 font-serif text-[21px] text-white leading-none">ClientSphere</Link>
         {sidebar()}
