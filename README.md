@@ -1,5 +1,7 @@
 # ClientSphere
 
+**Live:** https://clientsphere-nine.vercel.app
+
 A CRM for a sales team. Reps work leads, contacts, companies and deals. Managers watch the pipeline and forecast. Marketing imports and scores leads. Rules handle the follow-ups, and every sensitive read and write is audited.
 
 Built with Next.js (App Router, TypeScript, Tailwind), PostgreSQL on Neon through `pg`, zod for input validation, and the AI SDK for the deal assistant.
