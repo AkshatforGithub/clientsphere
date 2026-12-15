@@ -105,7 +105,7 @@ export default function Assistant({ dealId, canAct, onTaskCreated }: { dealId: n
         {current && (
           <>
             {current.status === "error" && <p role="alert" className="text-sm text-rose">{current.error}</p>}
-            {current.text ? <Cited text={current.text} sources={current.sources} /> : current.status === "streaming" && <p className="text-sm text-mute animate-pulse">Reading the deal's records…</p>}
+            {current.text ? <Cited text={current.text} sources={current.sources} /> : current.status === "streaming" && <p className="text-sm text-mute animate-pulse">Reading the deal’s records…</p>}
             {current.status === "stopped" && <p className="text-xs text-mute">Stopped.</p>}
             {current.mode && (
               <p className="text-xs text-mute">

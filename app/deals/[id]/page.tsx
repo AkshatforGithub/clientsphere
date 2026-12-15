@@ -208,7 +208,7 @@ export default function DealPage() {
           </label>
           <label className="field">Who can see it
             <select name="visibility" className="input" defaultValue={d.visibility}>
-              <option value="team">The owner's team</option><option value="private">Only the deal team</option><option value="org">Everyone in sales</option>
+              <option value="team">The owner’s team</option><option value="private">Only the deal team</option><option value="org">Everyone in sales</option>
             </select>
           </label>
           {isManager && (
@@ -218,7 +218,7 @@ export default function DealPage() {
               </select>
             </label>
           )}
-          <p className="text-xs text-mute">If someone else saves this deal first, you'll be asked to reload instead of overwriting their change.</p>
+          <p className="text-xs text-mute">If someone else saves this deal first, you’ll be asked to reload instead of overwriting their change.</p>
           <div className="flex justify-end"><button className="btn">Save deal</button></div>
         </form>
       </Modal>

@@ -24,8 +24,7 @@ export default function Integrations() {
     }
     reload();
   };
-  const callId = `demo-${Date.now()}`;
-  const call = () => post<{ status: string; duplicate: boolean; activity_id?: number }>("/api/integrations/telephony", {
+  const call = (callId = `demo-${crypto.randomUUID().slice(0, 8)}`) => post<{ status: string; duplicate: boolean; activity_id?: number }>("/api/integrations/telephony", {
     call_id: callId, direction: "inbound", from: "+1 555 010 0103", to: "+1 555 000 0000", status: "completed", duration_s: 340, agent_email: "riya@clientsphere.test",
   });
   const form = () => post<{ status: string }>("/api/public/leads", {
@@ -54,8 +53,8 @@ export default function Integrations() {
 
           <Section title="Try it">
             <div className="flex flex-wrap gap-2">
-              <button className="btn-ghost" onClick={() => run(call, (r) => `Call received: ${(r as { status: string }).status}. It is on Elena Ruiz's timeline and the Kestrel deal.`)}>Simulate an inbound call</button>
-              <button className="btn-ghost" onClick={() => run(async () => { await call(); return call(); }, (r) => (r as { duplicate: boolean }).duplicate ? "Sent the same call twice. The second delivery was recognised as a repeat and logged nothing new." : "Unexpected: the repeat was not recognised.")}>Send a duplicate call</button>
+              <button className="btn-ghost" onClick={() => run(() => call(), (r) => `Call received: ${(r as { status: string }).status}. It is on Elena Ruiz's timeline and the Kestrel deal.`)}>Simulate an inbound call</button>
+              <button className="btn-ghost" onClick={() => run(async () => { const id = `demo-${crypto.randomUUID().slice(0, 8)}`; await call(id); return call(id); }, (r) => (r as { duplicate: boolean }).duplicate ? "Sent the same call twice. The second delivery was recognised as a repeat and logged nothing new." : "Unexpected: the repeat was not recognised.")}>Send a duplicate call</button>
               <button className="btn-ghost" onClick={() => run(form, () => "Website form received. A new web lead was created and the welcome automation ran.")}>Submit the website form</button>
               {me?.role === "admin" && (
                 <button className={data.email_outage ? "btn" : "btn-danger"} onClick={() => run(() => post("/api/integrations/outage", { email_outage: !data.email_outage }), () => data.email_outage ? "Email provider restored." : "Email provider is now failing. Sends return an error and automations retry.")}>

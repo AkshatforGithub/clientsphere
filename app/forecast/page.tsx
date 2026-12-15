@@ -64,7 +64,7 @@ export default function ForecastPage() {
   return (
     <div className="page">
       <PageHead title="Forecast" sub={me?.role === "rep" ? "Deals you own or share, and your team's shared deals." : "Every deal you can see, open or closed in the last 180 days."}
-        actions={<select aria-label="Deals" className="input w-auto" value={scope} onChange={(e) => setScope(e.target.value)}><option value="">All deals I can see</option><option value="mine">Only deals I'm on</option></select>} />
+        actions={<select aria-label="Deals" className="input w-auto" value={scope} onChange={(e) => setScope(e.target.value)}><option value="">All deals I can see</option><option value="mine">Only deals I’m on</option></select>} />
       {error ? <ErrorBox message={error} retry={reload} /> : !f ? <Loading /> : (
         <div className="space-y-10">
           <dl className="panel grid grid-cols-2 lg:grid-cols-5 divide-x divide-line">

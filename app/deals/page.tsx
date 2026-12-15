@@ -80,7 +80,7 @@ export default function Pipeline() {
         actions={<>
           <select aria-label="Show" className="input w-auto" value={scope} onChange={(e) => setScope(e.target.value)}>
             <option value="">All deals I can see</option>
-            <option value="mine">Deals I'm on</option>
+            <option value="mine">Deals I’m on</option>
             <option value="closing">Closing this month</option>
           </select>
           <div role="group" aria-label="View" className="inline-flex border border-navy rounded-[4px] overflow-hidden">

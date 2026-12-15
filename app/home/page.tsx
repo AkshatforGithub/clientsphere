@@ -7,7 +7,7 @@ import type { Deal, Lead, Task } from "@/lib/types";
 
 function TaskList({ tasks, reload, showOwner = false }: { tasks: Task[]; reload: () => void; showOwner?: boolean }) {
   const [busy, setBusy] = useState<number | null>(null);
-  if (!tasks.length) return <Empty title="No open tasks">You're all caught up.</Empty>;
+  if (!tasks.length) return <Empty title="No open tasks">You’re all caught up.</Empty>;
   async function done(id: number) {
     setBusy(id);
     await post(`/api/activities/${id}`, { done: true }, "PATCH").catch(() => null);
@@ -98,11 +98,16 @@ type Forecast = {
   months: { month: string; commit: number; best_case: number; weighted: number; won: number }[];
 };
 
+/** A deal is stalled when it has sat in its stage for over two weeks. */
+function isStalled(since: string) {
+  return Date.now() - new Date(since).getTime() > 14 * 86_400_000;
+}
+
 function ManagerHome() {
   const f = useApi<Forecast>("/api/analytics/forecast");
   const tasks = useApi<{ items: Task[] }>("/api/tasks?team=1");
   const deals = useApi<{ items: Deal[] }>("/api/opportunities?status=open&limit=100");
-  const stalled = (deals.data?.items ?? []).filter((d) => Date.now() - new Date(d.stage_changed_at).getTime() > 14 * 86_400_000);
+  const stalled = (deals.data?.items ?? []).filter((d) => isStalled(d.stage_changed_at));
   const overdue = (tasks.data?.items ?? []).filter((t) => isOverdue(t.due_at));
   return (
     <div className="grid lg:grid-cols-[1fr_340px] gap-8">

@@ -88,11 +88,11 @@ function RuleForm({ onSaved }: { onSaved: () => void }) {
           <option value="create_task">Create a task for the owner</option>
           <option value="send_email">Send an email</option>
           <option value="assign_owner">Assign an owner in turn</option>
-          <option value="set_field">Change the lead's status</option>
+          <option value="set_field">Change the lead’s status</option>
         </select>
         {actionType === "create_task" && <div className="grid grid-cols-[1fr_120px] gap-2"><input name="a_subject" required className="input" placeholder="Task, e.g. Call {{first_name}}" aria-label="Task" /><input name="a_days" type="number" min={0} max={90} defaultValue={1} className="input" aria-label="Due in days" /></div>}
         {actionType === "send_email" && <>
-          <select name="a_to" className="input" aria-label="Recipient"><option value="record">To the lead or contact (needs their consent)</option><option value="owner">To the record's owner</option></select>
+          <select name="a_to" className="input" aria-label="Recipient"><option value="record">To the lead or contact (needs their consent)</option><option value="owner">To the record’s owner</option></select>
           <input name="a_subject" required className="input" placeholder="Subject" aria-label="Subject" />
           <textarea name="a_body" rows={3} className="textarea" placeholder="Message. {{first_name}} and other fields are filled in." aria-label="Message" />
         </>}
@@ -172,7 +172,7 @@ export default function Automations() {
           <option value="">All runs</option><option value="pending">Waiting</option><option value="succeeded">Done</option><option value="failed">Failed</option><option value="skipped">Skipped</option>
         </select>
       </div>
-      {runs.error ? <ErrorBox message={runs.error} retry={runs.reload} /> : !runs.data ? <Loading /> : !runs.data.items.length ? <Empty title="No runs yet">Runs appear here when a rule's trigger happens.</Empty> : (
+      {runs.error ? <ErrorBox message={runs.error} retry={runs.reload} /> : !runs.data ? <Loading /> : !runs.data.items.length ? <Empty title="No runs yet">Runs appear here when a rule’s trigger happens.</Empty> : (
         <>
           <div className="overflow-x-auto">
             <table className="table min-w-[820px]">
