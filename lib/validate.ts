@@ -24,3 +24,20 @@ export const idParam = (v: string) => {
   if (!Number.isInteger(n) || n <= 0) throw badRequest("Invalid id");
   return n;
 };
+
+export type Page = { page: number; limit: number; offset: number };
+
+/** ?page=1&limit=25, limit capped at 100. */
+export function pageParams(url: URL, defaultLimit = 25): Page {
+  const page = Math.max(1, Math.floor(Number(url.searchParams.get("page")) || 1));
+  const limit = Math.min(100, Math.max(1, Math.floor(Number(url.searchParams.get("limit")) || defaultLimit)));
+  return { page, limit, offset: (page - 1) * limit };
+}
+
+export function paged<T>(items: T[], total: number, p: Page) {
+  return { items, page: p.page, limit: p.limit, total, pages: Math.max(1, Math.ceil(total / p.limit)) };
+}
+
+export const customFields = z
+  .record(z.string().regex(/^[a-z][a-z0-9_]{0,39}$/, "custom field names are lowercase_snake"), z.union([z.string().max(500), z.number(), z.boolean(), z.null()]))
+  .refine((o) => Object.keys(o).length <= 20, "at most 20 custom fields");

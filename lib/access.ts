@@ -29,35 +29,44 @@ export class Params {
 export function visibleSql(user: User, entity: Entity, alias: string, p: Params): string {
   const a = alias;
   if (user.role === "admin") return entity === "company" || entity === "contact" ? `${a}.deleted_at IS NULL` : "TRUE";
-  const me = p.add(user.id);
-  const team = p.add(user.team_id ?? "");
+  // parameters are added only when a rule uses them, so unused ones never reach the query
+  let meRef: string | null = null;
+  let teamRef: string | null = null;
+  const lazy = {
+    get me() {
+      return (meRef ??= p.add(user.id));
+    },
+    get team() {
+      return (teamRef ??= p.add(user.team_id ?? ""));
+    },
+  };
 
   if (entity === "lead") {
     if (user.role === "marketing") return "TRUE";
-    if (user.role === "manager") return `(${a}.team_id = ${team} OR ${a}.owner_id = ${me} OR ${a}.owner_id IS NULL)`;
-    if (user.role === "rep") return `(${a}.owner_id = ${me} OR ${a}.team_id = ${team})`;
+    if (user.role === "manager") return `(${a}.team_id = ${lazy.team} OR ${a}.owner_id = ${lazy.me} OR ${a}.owner_id IS NULL)`;
+    if (user.role === "rep") return `(${a}.owner_id = ${lazy.me} OR ${a}.team_id = ${lazy.team})`;
     return "FALSE";
   }
 
   if (entity === "opportunity") {
-    const member = `EXISTS (SELECT 1 FROM opportunity_members om WHERE om.opportunity_id = ${a}.id AND om.user_id = ${me})`;
+    const member = () => `EXISTS (SELECT 1 FROM opportunity_members om WHERE om.opportunity_id = ${a}.id AND om.user_id = ${lazy.me})`;
     if (user.role === "support") return `${a}.visibility <> 'private'`;
-    if (user.role === "manager") return `(${a}.team_id = ${team} OR ${a}.visibility = 'org' OR ${member})`;
+    if (user.role === "manager") return `(${a}.team_id = ${lazy.team} OR ${a}.visibility = 'org' OR ${member()})`;
     if (user.role === "rep")
-      return `(${a}.owner_id = ${me} OR ${member} OR (${a}.visibility = 'team' AND ${a}.team_id = ${team}) OR ${a}.visibility = 'org')`;
+      return `(${a}.owner_id = ${lazy.me} OR ${member()} OR (${a}.visibility = 'team' AND ${a}.team_id = ${lazy.team}) OR ${a}.visibility = 'org')`;
     return "FALSE";
   }
 
   // company or contact
   const base = `${a}.deleted_at IS NULL`;
   if (user.role === "support" || user.role === "marketing") return `(${base} AND ${a}.visibility <> 'private')`;
-  const onMyDeal =
+  const onMyDeal = () =>
     entity === "company"
-      ? `EXISTS (SELECT 1 FROM opportunities o2 JOIN opportunity_members m2 ON m2.opportunity_id = o2.id WHERE o2.company_id = ${a}.id AND m2.user_id = ${me})`
-      : `EXISTS (SELECT 1 FROM opportunities o2 JOIN opportunity_members m2 ON m2.opportunity_id = o2.id WHERE o2.primary_contact_id = ${a}.id AND m2.user_id = ${me})`;
+      ? `EXISTS (SELECT 1 FROM opportunities o2 JOIN opportunity_members m2 ON m2.opportunity_id = o2.id WHERE o2.company_id = ${a}.id AND m2.user_id = ${lazy.me})`
+      : `EXISTS (SELECT 1 FROM opportunities o2 JOIN opportunity_members m2 ON m2.opportunity_id = o2.id WHERE o2.primary_contact_id = ${a}.id AND m2.user_id = ${lazy.me})`;
   if (user.role === "manager")
-    return `(${base} AND (${a}.team_id = ${team} OR ${a}.owner_id = ${me} OR ${a}.visibility = 'org' OR ${onMyDeal}))`;
-  return `(${base} AND (${a}.owner_id = ${me} OR (${a}.visibility = 'team' AND ${a}.team_id = ${team}) OR ${a}.visibility = 'org' OR ${onMyDeal}))`;
+    return `(${base} AND (${a}.team_id = ${lazy.team} OR ${a}.owner_id = ${lazy.me} OR ${a}.visibility = 'org' OR ${onMyDeal()}))`;
+  return `(${base} AND (${a}.owner_id = ${lazy.me} OR (${a}.visibility = 'team' AND ${a}.team_id = ${lazy.team}) OR ${a}.visibility = 'org' OR ${onMyDeal()}))`;
 }
 
 type Owned = { owner_id: string | null; team_id: string | null; visibility?: string };

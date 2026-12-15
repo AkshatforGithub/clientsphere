@@ -1,5 +1,8 @@
 import net from "node:net";
-import { Pool, type PoolClient } from "pg";
+import { Pool, types, type PoolClient } from "pg";
+
+// DATE columns stay plain YYYY-MM-DD strings instead of shifting through the local timezone
+types.setTypeParser(1082, (v) => v);
 
 // give slow networks time to fall back from IPv6 to IPv4
 net.setDefaultAutoSelectFamilyAttemptTimeout(2000);

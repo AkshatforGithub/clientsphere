@@ -235,6 +235,7 @@ CREATE TABLE automation_runs (
   entity_id int NOT NULL,
   dedupe_key text NOT NULL UNIQUE,
   depth int NOT NULL DEFAULT 0,
+  payload jsonb NOT NULL DEFAULT '{}',
   status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'running', 'succeeded', 'failed', 'skipped')),
   attempts int NOT NULL DEFAULT 0,
   max_attempts int NOT NULL DEFAULT 3,
