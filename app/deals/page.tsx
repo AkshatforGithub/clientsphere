@@ -115,7 +115,7 @@ export default function Pipeline() {
                   className={`snap-start shrink-0 w-[78vw] sm:w-[250px] xl:flex-1 xl:basis-0 xl:min-w-[150px] p-2 border ${over === s.id ? "border-navy bg-[#ebe4d6]" : "border-transparent bg-line-soft"}`}>
                   <header className="px-1 pb-2">
                     <h2 className="text-[16px] flex items-center gap-2"><StageDot name={s.name} />{s.name}</h2>
-                    <div className="figure text-xs text-mute mt-0.5">{ds.length} · {user?.role === "support" ? "amounts hidden" : money(sum(ds), { compact: true })}{s.kind === "open" ? ` · ${s.probability}%` : ""}</div>
+                    <div className="figure text-xs text-mute mt-0.5">{ds.length} {ds.length === 1 ? "deal" : "deals"}{user?.role === "support" ? "" : `, ${money(sum(ds), { compact: true })}`}{s.kind === "open" ? `, ${s.probability}% likely` : ""}</div>
                   </header>
                   <div className="space-y-2 min-h-16">
                     {ds.map((d) => <DealCard key={d.id} d={d} draggable={canWrite} onDragStart={() => setDragging(d.id)} />)}
@@ -134,7 +134,7 @@ export default function Pipeline() {
               return (
                 <section key={s.id}>
                   <h2 className="text-[17px] flex items-center gap-2.5 mb-2"><StageDot name={s.name} />{s.name}
-                    <span className="ml-auto figure text-[13px] font-normal text-mute">{user?.role === "support" ? "" : money(sum(ds))}{s.kind === "open" ? ` · ${s.probability}%` : ""}</span>
+                    <span className="ml-auto figure text-[13px] font-normal text-mute">{user?.role === "support" ? "" : money(sum(ds))}{s.kind === "open" ? `, ${s.probability}% likely` : ""}</span>
                   </h2>
                   <table className="table">
                     <tbody>{ds.map((d) => (
