@@ -65,7 +65,7 @@ function Report({ jobId }: { jobId: number }) {
           <tbody>{rows.map((r) => (
             <tr key={r.row_num} className="align-top">
               <td className="figure text-xs">{r.row_num}</td>
-              <td className="text-xs text-mute max-w-[260px]">{headers.filter((h) => r.raw[h]).map((h) => <span key={h} className="block"><span className="text-mute/70">{h}:</span> <span className="text-ink/80">{r.raw[h]}</span></span>)}</td>
+              <td className="text-xs text-mute max-w-[260px]">{headers.filter((h) => r.raw[h]).map((h, i) => <span key={h}>{i > 0 && "; "}<span className="text-mute/70">{h}</span> <span className="text-ink/80">{r.raw[h]}</span></span>)}</td>
               <td className="text-xs">{r.normalized ? <>
                 <div className="text-[13px] text-ink">{String(r.normalized.first_name ?? "")} {String(r.normalized.last_name ?? "")}</div>
                 {[r.normalized.email, r.normalized.phone, r.normalized.company_name].filter(Boolean).map(String).join(", ")}
