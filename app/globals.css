@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: #0f1b2d;
+  --color-navy-2: #1a2a42;
+  --color-navy-3: #2a3d5c;
+  --color-paper: #f6f2ea;
+  --color-card: #fffdf8;
+  --color-line: #e4dccb;
+  --color-line-soft: #efe9dc;
+  --color-ink: #1c1a17;
+  --color-mute: #7a7264;
+  --color-emerald: #0f8a5f;
+  --color-amber: #b9761a;
+  --color-rose: #c2415a;
+  --color-sky: #2f6fae;
+  --color-mint: #dff1e8;
+  --color-blush: #f8e3e7;
+  --color-sand: #f5e7cf;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  h1, h2, h3 {
+    @apply font-serif text-ink tracking-tight;
+  }
+  h1 { @apply font-medium; }
+  h2, h3 { @apply font-semibold; }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-amber;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .page { @apply px-4 md:px-8 py-6 md:py-8 max-w-[1240px]; }
+  .panel { @apply bg-card border border-line; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 bg-navy text-white text-sm font-medium px-4 h-9 rounded-[4px] hover:bg-navy-2 disabled:opacity-50 cursor-pointer whitespace-nowrap;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-navy text-navy text-sm font-medium px-4 h-9 rounded-[4px] hover:bg-navy hover:text-white disabled:opacity-50 cursor-pointer whitespace-nowrap;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center gap-1.5 text-sm text-navy underline-offset-4 hover:underline disabled:opacity-50 cursor-pointer;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 border border-rose text-rose text-sm font-medium px-4 h-9 rounded-[4px] hover:bg-rose hover:text-white disabled:opacity-50 cursor-pointer;
+  }
+  .input {
+    @apply w-full border border-line bg-white rounded-[4px] px-3 h-9 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy/10;
+  }
+  .textarea {
+    @apply w-full border border-line bg-white rounded-[4px] px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy/10;
+  }
+  .field { @apply flex flex-col gap-1 text-sm text-mute; }
+  .figure { @apply font-mono tabular-nums; }
+  .tag { @apply inline-flex items-center px-2 h-5 rounded-[3px] text-[11px] font-medium whitespace-nowrap; }
+  .table { @apply w-full border-collapse bg-card border border-line text-sm; }
+  .table th { @apply text-left font-medium text-mute text-xs px-4 py-2 border-b border-line bg-line-soft/60; }
+  .table td { @apply px-4 py-2.5 border-b border-line align-top; }
+  .table tr:last-child td { @apply border-b-0; }
+  .table tbody tr { @apply hover:bg-paper/60; }
 }
